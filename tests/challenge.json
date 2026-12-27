@@ -1,0 +1,14 @@
+[
+  ["C01", "logic.independence", "横纵分层的热图只能说明响应方向。", "横纵分层的热图表明两个变量相互独立。"],
+  ["C02", "logic.independence", "It would be incorrect to claim that this heat map proves independence.", "This heat map proves independence."],
+  ["C03", "claim.causal", "Correlation alone cannot establish causality.", "Correlation alone establishes causality."],
+  ["C04", "validation.reuse", "We chose the cutoff on our development set. Scores on the test set were reserved for final reporting.", "We chose the cutoff on our test set. Scores on this identical test set were used for final reporting."],
+  ["C05", "logic.optimality", "忽略外部干扰，局部最优解一般不一定是全局最优解。", "忽略外部干扰，局部最优解一定是全局最优解。"],
+  ["C06", "capacity.deadline", "每天至多交付75箱，因此300箱可在四天内全部交付。", "每天至多交付75箱，因此301箱可在四天内全部交付。"],
+  ["C07", "capacity.deadline", "A single warehouse can send 45 units daily at most. We promise delivery of 90 units within two days.", "A single warehouse can send 45 units daily at most. We promise delivery of 91 units within two days."],
+  ["C08", "frontier.dominated", "Plan     Cost (CNY)   Time (days)\nRoute Red    760.0   6.0\nRoute Blue    580.0   8.0", "Plan     Cost (CNY)   Time (days)\nRoute Red    760.0   6.0\nRoute Blue    580.0   5.0"],
+  ["C09", "ratio.percent", "During a summer test 19 out of 27 buses (70.4%) met the goal.", "During a summer test 19 out of 27 buses (74.1%) met the goal."],
+  ["C10", "units.sum", "1.250 km + 850 m = 2.100 km", "1.250 km + 850 m = 2.010 km"],
+  ["C11", "letter.pages", "Dear Mayor,\nWe recommend removing the fee.\nRespectfully,\nResearchers", "Dear Mayor,\nWe recommend removing the fee.\fRespectfully,\nResearchers", "Submit a one-page letter to the mayor."],
+  ["C12", "claim.repeated", "基准策略数据\n基准费用：6.000 万元\f基准费用：60000 元", "基准策略数据\n基准费用：6.000 万元\f基准费用：6000 元"]
+]

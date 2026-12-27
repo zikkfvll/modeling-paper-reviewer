@@ -1,0 +1,88 @@
+[
+  [
+    "V1",
+    "三组加权综合",
+    "综合得分 = 0.20 × 75.0 + 0.50 × 86.0 + 0.30 × 90.0 = 85.0",
+    "综合得分 = 0.20 × 75.0 + 0.50 × 86.0 + 0.30 × 90.0 = 88.0"
+  ],
+  [
+    "V2",
+    "多项费用",
+    "Mileage cost = 0.450 * 300.0 + 0.160 * 250.0 = 175.00",
+    "Mileage cost = 0.450 * 300.0 + 0.160 * 250.0 = 157.00"
+  ],
+  [
+    "V3",
+    "任务完成率",
+    "完成任务数为 345，总任务数为 600，因此完成率为 57.5%。",
+    "完成任务数为 345，总任务数为 600，因此完成率为 55.7%。"
+  ],
+  [
+    "V4",
+    "缺失比例",
+    "缺失记录数为12条，样本总数是320条，缺失比例为3.75%。",
+    "缺失记录数为12条，样本总数是320条，缺失比例为2.75%。"
+  ],
+  [
+    "V5",
+    "天和小时相加",
+    "1.750 days + 6.0 h = 48.0 h",
+    "1.750 days + 6.0 h = 42.0 h"
+  ],
+  [
+    "V6",
+    "中文增长幅度",
+    "投入由42.00万元上升至56.00万元，增幅约33.3%。",
+    "投入由42.00万元上升至56.00万元，增幅约25.0%。"
+  ],
+  [
+    "V7",
+    "样本比率",
+    "Among the trials, 78 of 125 shipments (62.4%) arrived early.",
+    "Among the trials, 78 of 125 shipments (63.4%) arrived early."
+  ],
+  [
+    "V8",
+    "年份不是相加项",
+    "Year    East    West    Total\n2032     92.4    101.1    193.5",
+    "Year    East    West    Total\n2032     92.4    101.1    139.5"
+  ],
+  [
+    "V9",
+    "情景措辞",
+    "理想方案工期：178.0 天\f稳健方案工期：184.2 天",
+    "理想方案工期：178.0 天\f理想方案工期：184.2 天"
+  ],
+  [
+    "V10",
+    "同一情景单位量级",
+    "基准运量：3.675 万吨\f基准运量：36750 吨",
+    "基准运量：3.675 万吨\f基准运量：3675 吨"
+  ],
+  [
+    "V11",
+    "成本加总",
+    "Materials cost $240 plus $36 for a total of $276.",
+    "Materials cost $240 plus $36 for a total of $286."
+  ],
+  [
+    "V12",
+    "不把附页算入正文",
+    "First page of the submission.\fFinal page before the AI report.\fAI Use Report\nLanguage and editing disclosure.",
+    "First page of the submission.\fFinal page before the AI report.\fExtra page of the main paper.\fAI Use Report\nLanguage and editing disclosure.",
+    "Your PDF solution of no more than 2 total pages should include a\nsummary. AI Use Report (If used does not count toward the limit.)"
+  ],
+  [
+    "V13",
+    "收件人格式",
+    "Dear Operations Team,\nWe propose a second depot in May.\nBest regards,\nAnalysts",
+    "Dear Operations Team,\nWe propose a second depot in May.\fBest regards,\nAnalysts",
+    "Write a one-page letter."
+  ],
+  [
+    "V14",
+    "有出处的正文",
+    "The mean revenue comes from survey [42].\fReferences\n[42] An illustrative community survey.",
+    "The mean revenue comes from survey [24].\fReferences\n[42] An illustrative community survey."
+  ]
+]

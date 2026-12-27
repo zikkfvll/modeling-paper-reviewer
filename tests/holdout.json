@@ -1,0 +1,99 @@
+[
+  [
+    "H01",
+    "单行差额",
+    "Net: 96.320 - 4.060 = 92.26 t",
+    "Net: 96.320 - 4.060 = 92.62 t"
+  ],
+  [
+    "H02",
+    "以秒统一",
+    "2.250 h = 8100 s",
+    "2.250 h = 7800 s"
+  ],
+  [
+    "H03",
+    "净载荷",
+    "4.800 t - 350.0 kg = 4450.0 kg",
+    "4.800 t - 350.0 kg = 4150.0 kg"
+  ],
+  [
+    "H04",
+    "质量小数",
+    "1.550 kg + 750.0 g = 2.300 kg",
+    "1.550 kg + 750.0 g = 1.625 kg"
+  ],
+  [
+    "H05",
+    "风险概率",
+    "告警概率 = 0.027",
+    "告警概率 = -0.027"
+  ],
+  [
+    "H06",
+    "同口径分母",
+    "本次共有 360 名受访者，其中同意 288 人，占比为 80%。",
+    "本次共有 360 名受访者，其中同意 288 人，占比为 75%。"
+  ],
+  [
+    "H07",
+    "小数舍入",
+    "Across four districts, 37 out of 64 teams (57.8%) reached the target.",
+    "Across four districts, 37 out of 64 teams (55.8%) reached the target."
+  ],
+  [
+    "H08",
+    "增长幅度",
+    "Participation rose from 240.0 to 306.0, an increase of 27.5%.",
+    "Participation rose from 240.0 to 306.0, an increase of 21.6%."
+  ],
+  [
+    "H09",
+    "跨页时长",
+    "Hybrid duration: 96.0 h\fHybrid duration: 4.00 days",
+    "Hybrid duration: 96.0 h\fHybrid duration: 3.96 days"
+  ],
+  [
+    "H10",
+    "同名情景",
+    "稳健方案成本：108.0 万元\f稳健方案成本：107.96 万元",
+    "稳健方案成本：108.0 万元\f稳健方案成本：107.50 万元"
+  ],
+  [
+    "H11",
+    "正文与文献",
+    "The simulation uses data from [12].\fReferences\n[12] City service statistics.",
+    "The simulation uses data from [13].\fReferences\n[12] City service statistics."
+  ],
+  [
+    "H12",
+    "带年份行合计",
+    "Year     Rail     Water     Air     Total\n2029      104       206     140       450",
+    "Year     Rail     Water     Air     Total\n2029      104       206     140       470"
+  ],
+  [
+    "H13",
+    "收信人和落款",
+    "Dear City Manager,\nWe propose a daily cap on visitor access.\nYours faithfully,\nThe reviewers",
+    "Dear City Manager,\nWe propose a daily cap on visitor access.\fYours faithfully,\nThe reviewers",
+    "Please submit a one-page recommendation letter."
+  ],
+  [
+    "H14",
+    "小数金额",
+    "The price is $48.50 plus a $9.25 fee for a total of $57.75.",
+    "The price is $48.50 plus a $9.25 fee for a total of $58.75."
+  ],
+  [
+    "H15",
+    "换位中文叙述",
+    "合格数为 52，总样本数为 80，故合格率为 65%。",
+    "合格数为 52，总样本数为 80，故合格率为 62%。"
+  ],
+  [
+    "H16",
+    "加权平均",
+    "Final score = 0.25 × 72 + 0.75 × 88 = 84.0",
+    "Final score = 0.25 × 72 + 0.75 × 88 = 80.0"
+  ]
+]

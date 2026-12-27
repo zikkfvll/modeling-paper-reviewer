@@ -1,0 +1,123 @@
+[
+  [
+    "01",
+    "质量换算",
+    "0.875 t = 875 kg",
+    "0.875 t = 8750 kg"
+  ],
+  [
+    "02",
+    "时长换算",
+    "3.75 h = 225 min",
+    "3.75 h = 235 min"
+  ],
+  [
+    "03",
+    "长度换算",
+    "3.250 km = 3,250 m",
+    "3.250 km = 325 m"
+  ],
+  [
+    "04",
+    "同单位中文换算",
+    "0.0085 万吨 = 85 吨",
+    "0.0085 万吨 = 850 吨"
+  ],
+  [
+    "05",
+    "加法",
+    "110.55 + 12.60 = 123.15",
+    "110.55 + 12.60 = 123.51"
+  ],
+  [
+    "06",
+    "乘法",
+    "运输量：80.0 × 18.0 = 1440.0 吨",
+    "运输量：80.0 × 18.0 = 1240.0 吨"
+  ],
+  [
+    "07",
+    "分数四舍五入",
+    "7.000 / 23.000 = 30.43%",
+    "7.000 / 23.000 = 31.43%"
+  ],
+  [
+    "08",
+    "成功概率",
+    "Success probability = 97.5%",
+    "Success probability = 107.5%"
+  ],
+  [
+    "09",
+    "独立计数",
+    "During sampling, 17 of 23 runs (73.9%) converged.",
+    "During sampling, 17 of 23 runs (77.9%) converged."
+  ],
+  [
+    "10",
+    "相对下降",
+    "Annual loss decreased from 420.0 to 315.0, a decrease of 25%.",
+    "Annual loss decreased from 420.0 to 315.0, a decrease of 33%."
+  ],
+  [
+    "11",
+    "中文增幅",
+    "年运量从125.00吨增加到150.00吨，增幅为20%。",
+    "年运量从125.00吨增加到150.00吨，增幅为25%。"
+  ],
+  [
+    "12",
+    "跨页精度",
+    "Baseline time: 45.8 years\fBaseline time: 45.76 years",
+    "Baseline time: 45.8 years\fBaseline time: 45.66 years"
+  ],
+  [
+    "13",
+    "跨页区分情景",
+    "Ideal cost: 450.00 USD\fRobust cost: 494.00 USD",
+    "Ideal cost: 450.00 USD\fIdeal cost: 494.00 USD"
+  ],
+  [
+    "14",
+    "跨页换算",
+    "混合方案工期：2.50 天\f混合方案工期：60.0 小时",
+    "混合方案工期：2.50 天\f混合方案工期：62.0 小时"
+  ],
+  [
+    "15",
+    "书信页数",
+    "Dear Committee,\nWe recommend the safer schedule.\nKind regards,\nThe team",
+    "Dear Committee,\nWe recommend the safer schedule.\fKind regards,\nThe team",
+    "Write a one-page letter to the review committee."
+  ],
+  [
+    "16",
+    "引用编号",
+    "The details follow the original report [9].\fReferences\n[9] A technical note about delivery schedules.",
+    "The details follow the original report [9].\fReferences\n[6] A technical note about delivery schedules."
+  ],
+  [
+    "17",
+    "正文叙述的占比",
+    "在全部 240 个样本中，合格 180 个，占 75%。",
+    "在全部 240 个样本中，合格 180 个，占 65%。"
+  ],
+  [
+    "18",
+    "英文节省额",
+    "A fixed fee of $60 plus a $14 surcharge gives a total of $74.",
+    "A fixed fee of $60 plus a $14 surcharge gives a total of $84."
+  ],
+  [
+    "19",
+    "混合单位等式",
+    "950 kg + 0.25 t = 1.20 t",
+    "950 kg + 0.25 t = 1.02 t"
+  ],
+  [
+    "20",
+    "三列数表",
+    "Item          Part A        Part B       Total\nWater (t)        780           640        1420",
+    "Item          Part A        Part B       Total\nWater (t)        780           640        1240"
+  ]
+]

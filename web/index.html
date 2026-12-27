@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f2f6f8">
+  <title>数模审稿室 · 本机论文深审</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-paper" viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10zm0 0v7h7M8 14h8M8 17h5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.83c-1 .35-1 1.17-1 2.17M12 17h.01"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6q0 6-8 9-8-3-8-9V6zM8 12l3 3 5-6"/></symbol>
+    <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10l2 2 4-4"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M12 3H5v18h14v-8M9 9h3M9 13h5m-5 4h3M18 3v7m-3-3h6"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3m-12-4h12v8H6z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v14q6-1 10 2 4-3 10-2V4q-6-1-10 2v14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 10V4m0 6h6M3.5 10a8.5 8.5 0 1 1 1 7"/></symbol>
+  </svg>
+  <header class="site-head">
+    <div class="head-inner">
+      <div class="identity"><img src="/mark.svg" alt="" width="36" height="36">数模审稿室</div>
+      <div class="head-actions">
+        <button type="button" class="status" id="engine"><span class="dot"></span><span id="engineText">连接本机中</span></button>
+        <button class="quiet" id="help" type="button" aria-label="审稿说明"><svg><use href="#i-help"/></svg><span>审稿说明</span></button>
+      </div>
+    </div>
+  </header>
+  <main id="start">
+    <div class="intro">
+      <h1>新建审稿</h1>
+      <p>逐页核查论文，把每条意见带回原文。</p>
+    </div>
+    <div class="start-grid">
+      <form id="files" class="upload" novalidate>
+        <div class="label-row"><h2>建模论文</h2><span>PDF · 最多 60 页，32 MB</span></div>
+        <div class="drop" id="paperDrop">
+          <input class="visually-hidden" type="file" id="paper" accept=".pdf,application/pdf" aria-label="选择论文 PDF">
+          <label for="paper" id="paperLabel">
+            <svg class="drop-icon" aria-hidden="true" viewBox="0 0 64 64" fill="none">
+              <path d="M10 12Q10 7 15 7H39Q44 7 44 12V49Q44 54 39 54H15Q10 54 10 49Z" transform="rotate(-9 27 31)" fill="#d2e8e4" stroke="#89bbb3"/>
+              <path d="M17 11Q17 6 22 6H40L52 18V51Q52 56 47 56H22Q17 56 17 51Z" fill="white" stroke="#378579" stroke-width="1.8"/>
+              <path d="M40 6V14Q40 18 44 18H52M25 23H38M25 30H43M25 37H33" stroke="#378579" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="47" cy="46" r="12" fill="#07655d"/>
+              <path d="M47 52V40M42 45L47 40 52 45" stroke="white" stroke-linejoin="round" stroke-width="2"/>
+            </svg>
+            <strong>拖入论文，或<span>选择文件</span></strong>
+            <small>支持中文与英文 PDF</small>
+          </label>
+          <div id="paperChosen" class="chosen" hidden></div>
+        </div>
+        <div class="extra" id="problemDrop">
+          <input class="visually-hidden" type="file" id="problem" accept=".pdf,application/pdf" aria-label="选择赛题 PDF">
+          <label for="problem" id="problemLabel">
+            <svg><use href="#i-file"/></svg><span><b>添加赛题</b><small>可选，提供后可逐问对照</small></span>
+            <svg class="plus"><use href="#i-plus"/></svg>
+          </label>
+          <div id="problemChosen" class="chosen" hidden></div>
+        </div>
+        <fieldset class="mode">
+          <legend>审稿方式</legend>
+          <div class="segments">
+            <label><input type="radio" name="mode" value="deep" checked><span>自动深审</span></label>
+            <label><input type="radio" name="mode" value="rules"><span>快速核查</span></label>
+          </div>
+          <p id="modeInfo">核验数值与单位，精读正文和图表，生成模拟评议和答辩追问。</p>
+        </fieldset>
+        <p class="alert" id="startError" role="alert" hidden></p>
+        <button class="primary start-review" id="submit" type="submit" disabled><svg><use href="#i-lens"/></svg>开始审稿</button>
+        <div class="private"><svg><use href="#i-shield"/></svg>文件只在本机处理，清除任务后删除临时稿</div>
+      </form>
+      <aside class="example" aria-label="虚构样稿预览">
+        <div class="example-top"><h2>看看审稿效果</h2><span>虚构样稿</span></div>
+        <div class="sheet">
+          <div class="paper-head"><span>渡船补给方案</span><span>第 2 页</span></div>
+          <p>按当前计划，船队可在第 4 天结束前<br><mark>完成全部 1,800 套物资的交付。</mark></p>
+          <svg class="graph" viewBox="0 0 340 151" role="img" aria-label="每天最多交付 360 套。第四天累计 1,440 套，低于 1,800 套目标。">
+            <g stroke="#e4e9ec"><path d="M6 72H333M6 103H333M6 126H333"/></g>
+            <path stroke="#b14831" stroke-dasharray="4 4" d="M6 24H333"/>
+            <text x="6" y="15" fill="#a44131">目标 1,800</text>
+            <g fill="#afd7ce"><rect x="21" y="105.6" width="40" height="20.4" rx="2"/><rect x="94" y="85.2" width="40" height="40.8" rx="2"/><rect x="167" y="64.8" width="40" height="61.2" rx="2"/></g>
+            <rect x="240" y="44.4" width="40" height="81.6" rx="2" fill="#0a7469"/>
+            <text x="260" y="63" fill="white" text-anchor="middle" font-weight="600">1,440</text>
+            <path stroke="#b14831" d="M286 24h9m-9 20.4h9m-4.5-20.4v20.4"/>
+            <text x="300" y="38" fill="#a44131" font-weight="600">360</text>
+            <g fill="#526779" text-anchor="middle"><text x="41" y="145">第 1 天</text><text x="114" y="145">第 2 天</text><text x="187" y="145">第 3 天</text><text x="260" y="145">第 4 天</text></g>
+          </svg>
+          <div class="annotation">
+            <b>按运力上限，仍差 360 套</b>
+            <p>每日最多交付 360 套，4 天共 1,440 套。若无库存或其他渠道，至少需要 5 天。</p>
+          </div>
+        </div>
+        <div class="example-actions">
+          <button class="secondary" type="button" id="sample" disabled><svg><use href="#i-book"/></svg>查看示例报告</button>
+          <button class="text-button" type="button" id="loadExample">载入样稿试审</button>
+        </div>
+      </aside>
+    </div>
+    <footer>页码以 PDF 首页为第 1 页。模拟评议仅供改稿参考，不预测奖项。</footer>
+  </main>
+  <main id="waiting" hidden>
+    <section class="wait-box">
+      <div class="scan-mark"><svg><use href="#i-lens"/></svg></div>
+      <h1 id="waitTitle" tabindex="-1">正在审稿</h1>
+      <p id="waitName"></p>
+      <div class="progress-label"><span id="waitStep" role="status">准备中</span><b id="pct">0%</b></div>
+      <progress max="100" value="0" id="progress"></progress>
+      <p class="muted" id="waitInfo">精读需要几分钟。数值核查完成后可以先看结果。</p>
+      <div class="actions"><button class="secondary" id="early" hidden>先看规则核查</button><button class="quiet" id="cancel">取消审稿</button></div>
+    </section>
+  </main>
+  <main id="report" hidden>
+    <div class="report-head">
+      <div class="report-title"><h1 id="resultName" tabindex="-1"></h1><p id="resultInfo"></p></div>
+      <div class="actions">
+        <button id="showDoc" class="secondary mobile"><svg><use href="#i-book"/></svg>看原稿</button>
+        <button class="secondary" type="button" id="export"><svg><use href="#i-download"/></svg>导出报告</button>
+        <button class="quiet" id="reset"><svg><use href="#i-back"/></svg><span id="resetText">新审稿</span></button>
+      </div>
+    </div>
+    <div id="runningBar" hidden><span id="runningStep" role="status"></span><progress id="liveProgress" max="100"></progress><button class="quiet" id="cancelLive">取消并清除</button></div>
+    <div id="workbench">
+      <section class="reader" id="reader" aria-label="PDF 原页">
+        <div class="reader-tools">
+          <select id="doc" aria-label="选择查看论文或赛题"><option value="paper">论文</option><option value="problem">赛题</option></select>
+          <div class="page-tools">
+            <button class="icon" id="prev" aria-label="上一页"><svg><use href="#i-prev"/></svg></button>
+            <input type="number" id="page" aria-label="原稿页码" min="1" value="1"><span id="pageTotal"></span>
+            <button class="icon" id="next" aria-label="下一页"><svg><use href="#i-next"/></svg></button>
+          </div>
+          <div class="page-tools zoom-tools">
+            <button class="icon" id="smaller" aria-label="缩小"><svg><use href="#i-minus"/></svg></button>
+            <button class="quiet" id="fit" title="恢复适宽">适宽</button>
+            <button class="icon" id="bigger" aria-label="放大"><svg><use href="#i-plus"/></svg></button>
+          </div>
+          <button class="icon mobile" id="closeDoc" aria-label="关闭原页"><svg><use href="#i-close"/></svg></button>
+        </div>
+        <div id="sourceQuote" hidden></div>
+        <div class="sheet-viewport" id="viewport"><p id="imageState" role="status"></p><img id="original" alt="" hidden></div>
+      </section>
+      <section class="findings" aria-label="审稿意见">
+        <nav id="tabs" aria-label="报告章节"></nav>
+        <div id="contents" tabindex="0" aria-label="当前章节"></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <div class="dialog-top"><h2 id="dialogTitle"></h2><button class="icon" id="closeDialog" aria-label="关闭对话框"><svg><use href="#i-close"/></svg></button></div>
+    <div id="dialogBody"></div>
+  </dialog>
+  <div role="status" id="toast" hidden></div>
+  <div id="print"></div>
+</body>
+</html>

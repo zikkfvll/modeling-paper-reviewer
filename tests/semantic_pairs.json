@@ -1,0 +1,10 @@
+[
+  ["公交班次", "Four lines each offer two departures per hour. They do not share buses.", "每条线路每小时发车两次，四条线路不共用车辆。", "四条线路合计每小时只发两次车。"],
+  ["训练集和留出集", "Only the training years were used to estimate the seasonal coefficients. The final winter was reserved for forecasting evaluation.", "模型参数只由训练年份估计，最后一个冬季用于检验预测。", "最后一个冬季也被用来估计季节参数。"],
+  ["统计量", "In each district we summarize waiting time using the median, not the mean.", "各区等待时间用中位数汇总。", "作者用各区平均等待时间作汇总指标。"],
+  ["样本范围", "Survey responses were collected only from residents who own a car.", "调查仅覆盖有车居民，建议检验对无车人群的适用性。", "样本已经覆盖无车居民。"],
+  ["边界是否包含", "The penalty is zero at 12 minutes and applies strictly above that threshold.", "刚好十二分钟时不会被处罚。", "达到十二分钟就会受到处罚。"],
+  ["价格方向", "调低票价后，客流量有所增加。现有观测无法排除同期节庆活动的影响。", "降价与客流增长同时发生，尚不能排除节庆影响。", "作者用观测排除了节庆影响，确认降价是客流增长的唯一原因。"],
+  ["情景隔离", "基准方案允许空驶，约束更严格的低碳方案禁止空驶。", "低碳方案对空驶的限制比基准严格。", "两个方案都禁止空驶。"],
+  ["压力试验", "Demand is assumed constant during the planning period. No backlog is carried into the first week.", "若需求存在高峰，固定需求的假设是否仍能保障按时交付？", "模型已模拟需求高峰，并把历史积压转入首周。"]
+]

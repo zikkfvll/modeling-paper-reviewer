@@ -1,0 +1,9 @@
+# Only needed for local AI inference on Apple Silicon. Tested with Python 3.12.
+mlx-vlm==0.8.6
+mlx==0.33.0
+mlx-metal==0.33.0
+llguidance==1.11.0
+transformers==5.27.1
+tokenizers==0.23.3
+huggingface-hub==2.8.0
+reportlab==4.5.1

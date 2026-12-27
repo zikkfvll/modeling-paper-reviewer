@@ -1,0 +1,14 @@
+[
+  ["D01", "整数交期", "总需求：1700 件\n日运力：425 件/天\n计划工期：4 天", "总需求：1700 件\n日运力：425 件/天\n计划工期：3 天"],
+  ["D02", "英文箱数", "Delivery target: 800 boxes\nDaily capacity: 175 boxes/day\nDeadline: 5 days", "Delivery target: 800 boxes\nDaily capacity: 175 boxes/day\nDeadline: 4 days"],
+  ["D03", "中文双目标", "方案    成本（元）    工期（天）\n甲        85.00        9.00\n乙        95.00        8.00", "方案    成本（元）    工期（天）\n甲        85.00        7.00\n乙        95.00        8.00"],
+  ["D04", "英文双目标", "Option      Cost (USD)     Time (h)\nNorth       710.0          55.0\nSouth       700.0          58.0", "Option      Cost (USD)     Time (h)\nNorth       710.0          55.0\nSouth       700.0          55.0"],
+  ["D05", "中文选模", "我们利用验证集比较模型，再用测试集报告准确率。", "我们利用测试集选择模型，再用同一测试集报告准确率。"],
+  ["D06", "英文选参", "We tuned the bandwidth using the validation set. We then used the test set for final accuracy.", "We tuned the bandwidth using the test set. We then used the same test set for final accuracy."],
+  ["D07", "因果表述", "相关系数不能单独证明因果关系。", "仅凭相关系数就证明了因果关系。"],
+  ["D08", "英文因果", "Correlation alone does not establish causality.", "Correlation alone establishes causality."],
+  ["D09", "最优性推断", "忽略外部干扰不代表局部最优解就是全局最优解。", "忽略外部干扰，因此局部最优解就是全局最优解。"],
+  ["D10", "交付量自然语句", "The depot handles at most 180 orders per day, so 720 orders require at least four days.", "The depot handles at most 180 orders per day, so 720 orders can be completed in three days."],
+  ["D11", "变化方向", "The rate fell from 24.00 to 18.00, a drop of 25%.", "The rate fell from 24.00 to 18.00, a drop of 15%."],
+  ["D12", "加权分数", "成本分 = 0.20 × 90.00 + 0.80 × 60.00 = 66.00", "成本分 = 0.20 × 90.00 + 0.80 × 60.00 = 76.00"]
+]

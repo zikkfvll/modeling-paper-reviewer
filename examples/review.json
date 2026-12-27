@@ -1,0 +1,436 @@
+{
+  "format": 2,
+  "source": {
+    "filename": "paper.pdf",
+    "physical_pages": 3,
+    "sha256": "32b8dd37ed96265b3ed8488db1bb615c85e5340ea0ad05dd44bca90c335f937c",
+    "ocr_pages": []
+  },
+  "problem": {
+    "filename": "problem.pdf",
+    "physical_pages": 1,
+    "sha256": "206a9ee345a5365d23101cf7041e9a12234a20742ced0f28f0b9aff18712a4b7",
+    "ocr_pages": []
+  },
+  "profile": "通用文本核查",
+  "facts": {
+    "figures": {
+      "value": "1",
+      "unit": "个",
+      "pages": [
+        2
+      ],
+      "basis": "按图题去重，可能漏掉图片内文本或误认编号"
+    },
+    "tables": {
+      "value": "1",
+      "unit": "个",
+      "pages": [
+        3
+      ],
+      "basis": "按表题去重，可能漏掉图片内文本或误认编号"
+    },
+    "equations": {
+      "value": "0",
+      "unit": "个",
+      "pages": [],
+      "basis": "按行末编号去重，可能漏掉图片内文本或误认编号"
+    }
+  },
+  "page_index": [
+    {
+      "page": 1,
+      "ocr": false,
+      "chars": 842,
+      "headings": [
+        "Summary"
+      ],
+      "figures": [],
+      "tables": [],
+      "equations": [],
+      "topics": [
+        "假设",
+        "约束",
+        "对照",
+        "建议"
+      ]
+    },
+    {
+      "page": 2,
+      "ocr": false,
+      "chars": 451,
+      "headings": [],
+      "figures": [
+        "1"
+      ],
+      "tables": [],
+      "equations": [],
+      "topics": [
+        "约束",
+        "对照",
+        "建议"
+      ]
+    },
+    {
+      "page": 3,
+      "ocr": false,
+      "chars": 715,
+      "headings": [],
+      "figures": [],
+      "tables": [
+        "1"
+      ],
+      "equations": [],
+      "topics": [
+        "验证",
+        "建议"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "rule": "capacity.deadline",
+      "status": "条件结论",
+      "pages": [
+        2
+      ],
+      "title": "按每日上限，计划期限内无法交足",
+      "proof": "若无期初存量和其他渠道，按整日与整数件计，360 × 4 = 1,440 kits，目标 1,800 kits，差 360 kits。最短工期下界为 ⌈1,800 ÷ 360⌉ = 5 天。若停运一天，原期限内最多交付 1,080 kits。",
+      "next_step": "核实库存和备用通道。若期限不变，每日总能力至少需要 450 kits。总量约束只给出必要条件。",
+      "source": "Delivery target: 1,800 kits | Daily capacity: 360 kits/day | Planned duration: 4 days",
+      "priority": "复核主要结论"
+    },
+    {
+      "rule": "validation.reuse",
+      "status": "待核实",
+      "pages": [
+        3
+      ],
+      "title": "测试集可能同时用于选参与最终评估",
+      "proof": "在同一批数据上挑出表现最好的参数，再用这批数据报告误差，会把选择过程带来的偶然优势计入成绩。",
+      "next_step": "列出调参集与最终测试集的样本编号。冻结参数后，在未参与选择的数据上重算误差，并与现值对照。",
+      "source": "We selected the penalty parameter by minimizing error on the test set. We used the same test set to report an unbiased final forecast error",
+      "priority": "复核主要结论"
+    },
+    {
+      "rule": "change.percent",
+      "status": "待核实",
+      "pages": [
+        1
+      ],
+      "title": "相对变化率有疑点",
+      "proof": "由 800.00 到 600.00，用起点作分母，幅度约 25.00000%，文中为 30%。",
+      "next_step": "请核对是否使用了同一分母，区分相对变化与百分点。",
+      "source": "fell from 800.00 to 600.00, a decrease of 30%",
+      "priority": "复核条件与口径"
+    },
+    {
+      "rule": "frontier.dominated",
+      "status": "待核实",
+      "pages": [
+        3
+      ],
+      "title": "按表中费用和工期，Cove 优于 Bay",
+      "proof": "若两个目标都越小越好，且方案均可行，Cove 相对 Bay 的费用差 600 − 550 = 50 USD，工期差 4 − 4 = 0 days。至少一列的舍入区间有重叠，请核对未舍入值。",
+      "next_step": "核对服务水平、可靠性等其他目标，再判断是否应从有效前沿移除该方案。",
+      "source": "Plan Cost (USD) Duration (days) | Cove 550 4 | Bay 600 4",
+      "priority": "复核条件与口径"
+    },
+    {
+      "rule": "arith.match",
+      "status": "复算相容",
+      "pages": [
+        2
+      ],
+      "title": "单行算式未排除舍入",
+      "proof": "中心值为 360.00，原式为 360.0。",
+      "next_step": "区间重叠只表示相容。",
+      "source": "120.0 * 3.0 = 360.0",
+      "priority": "留作对照"
+    },
+    {
+      "rule": "ratio.percent",
+      "status": "复算相容",
+      "pages": [
+        3
+      ],
+      "title": "计数占比相容",
+      "proof": "32 ÷ 40 × 100% = 80%，显示 80%。",
+      "next_step": "核查分母是否为实际有效样本量。",
+      "source": "32 of 40 crossings (80%)",
+      "priority": "留作对照"
+    }
+  ],
+  "deep": {
+    "mode": "deep",
+    "engine": "Qwen3.5 4B · MLX 4-bit",
+    "state": "done",
+    "tasks": [
+      {
+        "number": 1,
+        "requirements": [
+          {
+            "id": "Q1.T1",
+            "page": 1,
+            "text": "1. Determine the earliest feasible finish and the number of kits still missing at the deadline.",
+            "ocr": false,
+            "doc": "problem"
+          }
+        ],
+        "label": "确定最早完工时间和截止时缺少的套件数",
+        "status": "条件结论",
+        "refs": [
+          {
+            "id": "P1.3",
+            "page": 1,
+            "text": "Summary We recommend plan Bay. All 1,800 kits will reach the clinic by the end of day four. The fleet is the only source of supplies. We assume every sailing is available.",
+            "ocr": false,
+            "doc": "paper"
+          },
+          {
+            "id": "P2.7",
+            "page": 2,
+            "text": "4 Result Daily departures are constant. We conclude that no delivery deficit remains at the deadline, as shown in Figure 1.",
+            "ocr": false,
+            "doc": "paper"
+          }
+        ],
+        "answer": "本问的重点核验（论文第 2 页）　若无期初存量和其他渠道，按整日与整数件计，360 × 4 = 1,440 kits，目标 1,800 kits，差 360 kits。最短工期下界为 ⌈1,800 ÷ 360⌉ = 5 天。若停运一天，原期限内最多交付 1,080 kits。",
+        "action": "核实库存和备用通道。若期限不变，每日总能力至少需要 450 kits。总量约束只给出必要条件。",
+        "rule_id": "capacity.deadline",
+        "rule_pages": [
+          2
+        ]
+      },
+      {
+        "number": 2,
+        "requirements": [
+          {
+            "id": "Q1.T2",
+            "page": 1,
+            "text": "2. Compare the plans on cost and duration. Test the decision under one lost sailing day.",
+            "ocr": false,
+            "doc": "problem"
+          }
+        ],
+        "label": "比较计划成本与持续时间并测试丢失一天航行的情况",
+        "status": "待核实",
+        "refs": [
+          {
+            "id": "P3.7",
+            "page": 3,
+            "text": "Cove 550 4",
+            "ocr": false,
+            "doc": "paper"
+          },
+          {
+            "id": "P3.9",
+            "page": 3,
+            "text": "All plans use the same fleet. The route names refer to the loading order. We report Bay as the unique least-cost option at the four-day deadline.",
+            "ocr": false,
+            "doc": "paper"
+          }
+        ],
+        "answer": "本问的重点核验（论文第 3 页）　若两个目标都越小越好，且方案均可行，Cove 相对 Bay 的费用差 600 − 550 = 50 USD，工期差 4 − 4 = 0 days。至少一列的舍入区间有重叠，请核对未舍入值。",
+        "action": "核对服务水平、可靠性等其他目标，再判断是否应从有效前沿移除该方案。",
+        "rule_id": "frontier.dominated",
+        "rule_pages": [
+          3
+        ]
+      },
+      {
+        "number": 3,
+        "requirements": [
+          {
+            "id": "Q1.T3",
+            "page": 1,
+            "text": "3. Recommend a plan to the clinic and explain what evidence supports its reliability.",
+            "ocr": false,
+            "doc": "problem"
+          }
+        ],
+        "label": "推荐计划并解释支持其可靠性的证据",
+        "status": "需补证",
+        "refs": [
+          {
+            "id": "P1.3",
+            "page": 1,
+            "text": "Summary We recommend plan Bay. All 1,800 kits will reach the clinic by the end of day four. The fleet is the only source of supplies. We assume every sailing is available.",
+            "ocr": false,
+            "doc": "paper"
+          },
+          {
+            "id": "P3.12",
+            "page": 3,
+            "text": "7 Recommendation The clinic should adopt Bay. We expect the deadline to hold even if one full sailing day is lost. Our tests establish reliability in all weather.",
+            "ocr": false,
+            "doc": "paper"
+          }
+        ],
+        "answer": "能定位到相关表述。所选摘录不足以判断这项要求是否已完整回应。",
+        "action": "按题面逐个列出需要交付的决策、结果及其验证位置。"
+      }
+    ],
+    "reviews": [
+      {
+        "topic": "结论一致性",
+        "refs": [
+          {
+            "id": "P3.12",
+            "page": 3,
+            "text": "7 Recommendation The clinic should adopt Bay. We expect the deadline to hold even if one full sailing day is lost. Our tests establish reliability in all weather.",
+            "ocr": false,
+            "doc": "paper"
+          },
+          {
+            "id": "P2.7",
+            "page": 2,
+            "text": "4 Result Daily departures are constant. We conclude that no delivery deficit remains at the deadline, as shown in Figure 1.",
+            "ocr": false,
+            "doc": "paper"
+          }
+        ],
+        "title": "结论一致性的证据是否充分？",
+        "reason": "仅就所引摘录而言，原文声称即使失去一个完整航行日期限仍成立，但未提供该极端情况下的具体数据或敏感性分析",
+        "action": "补充缺失一个完整航行日时的交付量计算或敏感性分析",
+        "status": "待核实"
+      }
+    ],
+    "panels": [
+      {
+        "dimension": "建模",
+        "comment": "原文将装卸视为瞬时且每船每日仅单程，这简化了现实中的排队与时间损耗，导致在高峰时段或拥堵场景下模型解可能严重低估总费用。",
+        "question": "若装卸存在非零耗时且每日允许多轮往返，该模型在保持计算效率的同时，如何量化由此产生的额外成本？",
+        "action": "在保留单程假设以维持计算效率的前提下，增加一个‘有效时间窗口’参数，用于在解后阶段对装卸耗时进行线性修正。",
+        "refs": [
+          {
+            "id": "P1.5",
+            "page": 1,
+            "text": "1 Scope and assumptions The clinic starts with zero inventory. Each kit is indivisible. We treat loading and unloading as instantaneous. All three vessels make exactly one trip per day.",
+            "ocr": false,
+            "doc": "paper"
+          },
+          {
+            "id": "P1.6",
+            "page": 1,
+            "text": "Each vessel carries at most 120 kits. The optimization minimizes the total fee, subject to a fixed fleet capacity and the clinic’s deadline.",
+            "ocr": false,
+            "doc": "paper"
+          }
+        ]
+      },
+      {
+        "dimension": "创新",
+        "comment": "原文声称通过按成本排序替代固定航次顺序实现了成本降低，但需验证该排序规则在船舶动态调度或成本参数波动时的适用边界，以及该改进相对于随机航次顺序的增量收益。",
+        "question": "决策者能否在成本参数存在不确定性或船舶数量增加时，直接照搬该固定排序规则而不引入动态调整机制？",
+        "action": "补充对比随机航次顺序的基线结果，并量化该排序规则在成本参数波动下的鲁棒性。",
+        "refs": [
+          {
+            "id": "P1.7",
+            "page": 1,
+            "text": "2 Baseline The baseline uses a fixed sailing order. The proposed rule sorts vessels by cost.",
+            "ocr": false,
+            "doc": "paper"
+          },
+          {
+            "id": "P1.8",
+            "page": 1,
+            "text": "Both methods use the same three vessels. We report a reduction in cost.",
+            "ocr": false,
+            "doc": "paper"
+          }
+        ]
+      },
+      {
+        "dimension": "论证",
+        "comment": "原文声称通过最小化测试集误差选择惩罚参数并复用该测试集报告无偏预报误差，但测试集复用会导致评估偏差，且仅用平静天气数据可能无法代表实际复杂工况。",
+        "question": "若将测试集用于模型选择与性能评估，如何证明该策略未因过拟合测试集分布而高估模型泛化能力？",
+        "action": "建议将测试集仅用于最终误差报告，而使用独立验证集或交叉验证来评估惩罚参数的选择稳定性。",
+        "refs": [
+          {
+            "id": "P3.10",
+            "page": 3,
+            "text": "6 Validation We selected the penalty parameter by minimizing error on the test set. We used the same test set to report an unbiased final forecast error.",
+            "ocr": false,
+            "doc": "paper"
+          },
+          {
+            "id": "P3.11",
+            "page": 3,
+            "text": "Across 40 trials, 32 of 40 crossings (80%) were on time. All calibration records are from calm days.",
+            "ocr": false,
+            "doc": "paper"
+          }
+        ]
+      },
+      {
+        "dimension": "表达",
+        "comment": "仅就所引摘录而言，原文声称通过优化装载规则减少行程次数，建议风暴期间仍采用该时刻表，但仅基于“减少行程”这一单一指标，未说明该规则在极端天气下对响应时间、车辆可用性或供应链中断的鲁棒性影响。",
+        "question": "若风暴导致部分航线不可用或装载效率下降，该优化规则是否仍能确保 1,800 套物资在第四天末送达，还是仅适用于理想航行条件？",
+        "action": "补充说明该装载规则在风暴场景下的具体约束条件（如航线中断概率、车辆滞留时间）及对应的最坏情况保障机制。",
+        "refs": [
+          {
+            "id": "P1.3",
+            "page": 1,
+            "text": "Summary We recommend plan Bay. All 1,800 kits will reach the clinic by the end of day four. The fleet is the only source of supplies. We assume every sailing is available.",
+            "ocr": false,
+            "doc": "paper"
+          },
+          {
+            "id": "P1.4",
+            "page": 1,
+            "text": "Our optimized loading rule reduces trips compared with the baseline. We therefore recommend this timetable even during a storm.",
+            "ocr": false,
+            "doc": "paper"
+          }
+        ]
+      }
+    ],
+    "visuals": [
+      {
+        "page": 2,
+        "label": "Figure 1: Cumulative deliveries under the recommended plan (kits)",
+        "observation": "柱状图显示4天累计交付量分别为360、720、1080、1440，目标1800未达成。",
+        "relation": "图示线索",
+        "verify": "为何4天累计仅1440，是否受天气限制？",
+        "status": "待核实",
+        "unconfirmed": []
+      },
+      {
+        "page": 3,
+        "label": "Table 1: Operating plans before weather disruptions.",
+        "observation": "按印刷值，费用最低为 Cape（510 USD），工期最短为 Bay、Cove（4 days）。各方案的费用与工期依次为 Bay（600 USD，4 days），Cove（550 USD，4 days），Cape（510 USD，6 days）。",
+        "relation": "表格文字层复核",
+        "verify": "按表中费用和工期，Cove 优于 Bay。请检查两者是否存在表外的可行性或服务水平差异。",
+        "status": "待核实",
+        "unconfirmed": [],
+        "origin": "table_text"
+      }
+    ],
+    "warnings": [],
+    "coverage": {
+      "text_pages": [
+        1,
+        2,
+        3
+      ],
+      "visual_candidates": [
+        2,
+        3
+      ],
+      "visual_pages": [
+        2,
+        3
+      ],
+      "rejected": 0,
+      "screened": 4,
+      "visual_skipped": [],
+      "table_pages": [
+        3
+      ]
+    }
+  },
+  "state_label": "已完成模型深审",
+  "reading_prompts": [],
+  "repeated_values": []
+}

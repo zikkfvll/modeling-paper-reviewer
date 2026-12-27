@@ -1,0 +1,27 @@
+# Input documents, review output and local inference stay on this machine.
+.venv*/
+.venv
+.env*
+*.pdf
+*.docx
+*.tex
+*.log
+*.gguf
+*.safetensors
+*.part
+.models/
+models/
+.runs/
+runs/
+reports/
+inputs/
+uploads/
+local/
+*.sqlite*
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+.DS_Store
+.idea/
+.vscode/
