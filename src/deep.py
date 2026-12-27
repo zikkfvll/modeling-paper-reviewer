@@ -9,12 +9,17 @@ from pathlib import Path
 from corpus import Search, chunks, excerpts, task_groups
 from evidence import ASK, CONFLICT, LIMIT, compact
 from local_model import LocalModel, array, choice, obj, string
-from reconcile import reconcile
+from reconcile import CAPTION_ID, reconcile
 from sensitivity import inspect_grid
 
 DIMENSIONS = ["建模", "创新", "论证", "表达"]
 TOPICS = ["可行性", "假设边界", "基准对照", "数据与验证", "敏感性", "结论一致性", "表达"]
 NO_REF = "无"
+REPEATED_CHAR = re.compile(r"([^\s\d])(?:\s+\1){6,}")
+QUANTITY_GAP = re.compile(
+    r"(?:大约|约为|约|将近|达到|至少|多达|降至|升至)\s+"
+    r"(?:个|名|位|件|套|辆|公斤|千克|吨|公里|人次|万人|日游客|游客|小时|分钟|万元|美元|[%％])"
+)
 CITATION = (
     "先从摘录中选证据编号，首选直接陈述事实或结论的句子，不能选页眉、页脚、目录或只有标题的行。"
     "第一编号是被评议的原句，第二编号供交叉对照，无需对照填“无”。"
@@ -285,6 +290,15 @@ class Reviewer:
     def inspect(self, batch):
         usable = candidates(batch)
         if not usable:
+            pages = {r.page for r in batch}
+            # A page can span several chunks. A tail made solely of repeated
+            # letters is not a missing page if its substantive text was read.
+            if pages.issubset(self.coverage["text_pages"]) and all(
+                REPEATED_CHAR.fullmatch(r.text) for r in batch
+            ):
+                prior = self.coverage.get("repeated_text_pages", [])
+                self.coverage["repeated_text_pages"] = sorted(set(prior) | pages)
+                return
             self.warn(f"论文第 {batch[0].page} 页附近没有足够文字供语义审查。")
             return
         schema = obj(reviews=array(obj(**anchors(usable), topic=choice(TOPICS)), 3))
@@ -431,6 +445,22 @@ class Reviewer:
             except (ValueError, KeyError, TypeError, AttributeError):
                 self.reject()
 
+    def fill_comment(self, fields, refs):
+        """Repair a missing quantity only by returning to the selected original text."""
+        if not QUANTITY_GAP.search(fields["comment"]):
+            return
+        raw = self.engine.ask(
+            "请只用一句中文准确转述所引原文中的决策建议或模型做法。保留原文给出的具体数量、"
+            "时间口径和单位，不写没有出处的数，不推算。不确定的数量就整段省略，不要留空。",
+            "\n".join(r["text"] for r in refs),
+            obj(comment=string(110)),
+            budget=280,
+        )
+        checked_comment = checked(["comment"], raw, refs)["comment"]
+        if QUANTITY_GAP.search(checked_comment):
+            raise ValueError("数量转述未完成。")
+        fields["comment"] = checked_comment
+
     def panel(self):
         rows = make_panels(self.rows, self.result["reviews"], self.search)
         if not rows:
@@ -443,6 +473,7 @@ class Reviewer:
             try:
                 refs = get_refs(raw[dim], rows)
                 fields = self.focused(refs, dim, panel=True)
+                self.fill_comment(fields, refs)
                 if not self.supported(refs, fields["comment"]):
                     retry = self.engine.ask(
                         FOCUSED + f"从{dim}角度提问。comment 只复述原句中已知事实，不讨论缺失。"
@@ -452,12 +483,49 @@ class Reviewer:
                         budget=420,
                     )
                     fields = checked(["comment", "question", "action"], retry, refs)
+                    self.fill_comment(fields, refs)
                     if not self.supported(refs, fields["comment"]):
                         self.reject()
                         continue
                 self.result["panels"].append(dict(dimension=dim, **fields, refs=refs))
             except (KeyError, TypeError, ValueError, AttributeError):
                 self.reject()
+
+    def reread(self, raw, image):
+        """One short second look at the same figure if the first caption was cut off."""
+        observation = clean(raw["observation"])
+        if (
+            len(observation) < 130 or observation.endswith(("。", "！", "？"))
+        ) and not observation.endswith("…"):
+            return
+        if raw.get("relation") == "无法辨读":
+            return
+        try:
+            label = clean(raw["label"])
+            mark = CAPTION_ID.match(label)
+            if mark:
+                kind = "表" if mark[1].lower() in ("表", "table") else "图"
+                label = f"{kind} {mark[2]}"
+            item = self.engine.ask(
+                "只观察指定图形的横轴、纵轴和点或线的形状。用一句完整中文说明图中可直接观察的趋势，"
+                "禁止猜数，禁止重复英文名。若无法辨认就写无法确定图中趋势。",
+                "只看" + label,
+                obj(observation={"type": "string", "pattern": "^[一-龥，、]{8,54}。$"}),
+                image=image,
+                budget=190,
+            )
+            replacement = clean(item["observation"], 76)
+            if (
+                replacement.endswith("。")
+                and 8 <= len(replacement) < 76
+                and not re.search(r"无法(?:确定|辨读|辨认)", replacement)
+                and not digits(replacement)
+            ):
+                raw["observation"] = replacement
+                return
+        except (ValueError, KeyError, TypeError, RuntimeError, OSError):
+            pass
+        raw["observation"] = observation.rstrip("…") + "…"
 
     def inspect_figure(self, p):
         schema = obj(
@@ -473,15 +541,12 @@ class Reviewer:
             raw = self.engine.ask(
                 IMAGE_INSTRUCTIONS, "同页文字供定位：\n" + excerpt, schema, image=image, budget=520
             )
+            self.reread(raw, image)
         fields = {key: clean(raw[key]) for key in ("label", "observation", "relation", "verify")}
         self.coverage["visual_pages"].append(p)
         if fields["relation"] == "无法辨读" or re.search(r"二维码|水印|QR code", fields["label"], re.I):
             self.coverage.setdefault("visual_skipped", []).append(p)
             return
-        if len(fields["observation"]) >= 130:
-            fields["observation"] = fields["observation"].rsplit("。", 1)[0] + (
-                "。" if "。" in fields["observation"] else "…"
-            )
         unmatched = digits(fields["observation"]) - digits(excerpt)
         table = [r for r in self.a.by("frontier.dominated") if p in r.pages]
         if table:

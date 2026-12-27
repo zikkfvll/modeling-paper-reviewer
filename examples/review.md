@@ -139,7 +139,7 @@
 
 表格文字层复核使用印刷值直接比较。其他记录来自模型读图，数值和单位需与原页比对。
 
-### 第 2 页　Figure 1: Cumulative deliveries under the recommended plan (kits)（图像线索）
+### 第 2 页　Figure 1: Cumulative deliveries under the recommended plan (kits).（图像线索）
 
 柱状图显示4天累计交付量分别为360、720、1080、1440，目标1800未达成。
 
@@ -183,7 +183,7 @@
 
 答辩追问　若将测试集用于模型选择与性能评估，如何证明该策略未因过拟合测试集分布而高估模型泛化能力？
 
-建议　建议将测试集仅用于最终误差报告，而使用独立验证集或交叉验证来评估惩罚参数的选择稳定性。
+建议　将测试集仅用于最终误差报告，而使用独立验证集或交叉验证来评估惩罚参数的选择稳定性。
 
 > 论文第 3 页　6 Validation We selected the penalty parameter by minimizing error on the test set. We used the same test set to report an unbiased final forecast error.
 

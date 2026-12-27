@@ -345,7 +345,7 @@
         "dimension": "论证",
         "comment": "原文声称通过最小化测试集误差选择惩罚参数并复用该测试集报告无偏预报误差，但测试集复用会导致评估偏差，且仅用平静天气数据可能无法代表实际复杂工况。",
         "question": "若将测试集用于模型选择与性能评估，如何证明该策略未因过拟合测试集分布而高估模型泛化能力？",
-        "action": "建议将测试集仅用于最终误差报告，而使用独立验证集或交叉验证来评估惩罚参数的选择稳定性。",
+        "action": "将测试集仅用于最终误差报告，而使用独立验证集或交叉验证来评估惩罚参数的选择稳定性。",
         "refs": [
           {
             "id": "P3.10",
@@ -389,12 +389,13 @@
     "visuals": [
       {
         "page": 2,
-        "label": "Figure 1: Cumulative deliveries under the recommended plan (kits)",
+        "label": "Figure 1: Cumulative deliveries under the recommended plan (kits).",
         "observation": "柱状图显示4天累计交付量分别为360、720、1080、1440，目标1800未达成。",
         "relation": "图示线索",
         "verify": "为何4天累计仅1440，是否受天气限制？",
         "status": "待核实",
-        "unconfirmed": []
+        "unconfirmed": [],
+        "caption_source": "text"
       },
       {
         "page": 3,

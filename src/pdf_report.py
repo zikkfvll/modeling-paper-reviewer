@@ -318,6 +318,14 @@ def render(d, target):
         if key in d["facts"]:
             item = d["facts"][key]
             story.append(para(f"{item['basis']}　{item['value']} {item['unit']}", 9.5, muted))
+    if cov.get("repeated_text_pages"):
+        story.append(
+            para(
+                page_label(cov["repeated_text_pages"]) + "另有仅含重复字符的片段，已跳过这些片段。",
+                9.5,
+                muted,
+            )
+        )
     if cov.get("unexpanded"):
         story.append(para(f"另有 {cov['unexpanded']} 组候选摘录未展开反例检验。", 9.5, muted))
     if cov.get("visual_skipped"):

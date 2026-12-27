@@ -489,6 +489,7 @@ function summary(node, printing=false) {
   if (m.mode === "deep") {
     d.append(para((m.engine ? m.engine+"。" : "")+"模型精读覆盖 "+c.text_pages.length+" 页文字。"
       +c.visual_candidates.length+" 个图表或扫描候选页中，已查看 "+c.visual_pages.length+" 页，视觉模型每页最多取一处。"));
+    if (c.repeated_text_pages?.length) d.append(para("第 "+c.repeated_text_pages.join("、")+" 页另有仅含重复字符的片段，已跳过这些片段。"));
     if (c.unexpanded) d.append(para("另有 "+c.unexpanded+" 组候选摘录未展开反例检验。"));
     if (c.screened) d.append(para("有 "+c.screened+" 条初稿在事实复核时被拦截或重写。"));
   }

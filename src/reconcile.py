@@ -2,7 +2,7 @@
 
 import re
 
-from evidence import ASK, OK, SKIP
+from evidence import ASK, OK, SKIP, compact
 from tables import plan_tables
 
 # Only link a check when the corresponding requirement is explicit. A link
@@ -71,6 +71,61 @@ def from_table(table, page, a):
     }
 
 
+CAPTION_ID = re.compile(r"^(figure|fig\.?|table|图|表)\s*(\d{1,3})\s*[:：.、]\s*", re.I)
+
+
+def native_caption(label, raw):
+    """Recover a truncated label only from a unique matching caption on that page."""
+
+    def identity(m):
+        kind = "figure" if m[1].lower().startswith("fig") or m[1] == "图" else "table"
+        return kind, m[2]
+
+    wanted = CAPTION_ID.match(label)
+    if not wanted:
+        return label
+    candidates = []
+    lines = raw.expandtabs().splitlines()
+    for i, line in enumerate(lines):
+        if len(line) > 720:
+            continue
+        for col in re.finditer(r"(?:^\s*|[ ]{3,})(\S(?:.*?\S)?)(?=[ ]{3,}|[ ]*$)", line):
+            literal = col[1]
+            title = CAPTION_ID.match(literal)
+            if not title or identity(title) != identity(wanted):
+                continue
+            # Preserve the column when joining typographical hyphenation.
+            if literal.endswith("-") and i + 1 < len(lines):
+                x = col.start(1)
+                next_col = re.split(r"\s{3,}", lines[i + 1][x:])[0]
+                if re.match(r"^[a-z]", next_col) and (x == 0 or lines[i + 1][x - 1 : x].isspace()):
+                    literal = literal[:-1] + next_col
+            if literal.endswith("-") or len(literal) > 150:
+                continue
+            original = compact(literal[title.end() :]).casefold()
+            selected = label[wanted.end() :].strip(" …").casefold()
+            if len(selected) >= 5 and original.startswith(selected):
+                # If the title is already a complete sentence, do not append
+                # the first line of a multi-line caption paragraph.
+                if original[len(selected) :].startswith(". "):
+                    return label
+                candidates.append(compact(literal))
+    return candidates[0] if len(candidates) == 1 else label
+
+
+def polish_visual(item, raw):
+    label = item.get("label", "")
+    recovered = native_caption(label, raw)
+    if recovered != label:
+        item.update(label=recovered, caption_source="text")
+    # Text ending at a schema limit can stop mid-word. Keep the original page
+    # and follow-up question, but never invent the rest of a missing sentence.
+    if item.get("observation", "").endswith("…"):
+        item.update(
+            observation="图像描述未生成完整，已省略。请按页码核对原图。", unconfirmed=[], incomplete=True
+        )
+
+
 def reconcile(a, result):
     for task in result["tasks"][:18]:
         check = task_check(a, task)
@@ -93,6 +148,8 @@ def reconcile(a, result):
     for page in cov["visual_pages"]:
         options = list(plan_tables(a.doc.pages[page]))
         if len(options) != 1:
+            if page in seen:
+                polish_visual(seen[page], a.doc.pages[page])
             continue
         seen[page] = from_table(options[0], page, a)
         if page in cov.get("visual_skipped", []):
@@ -115,6 +172,8 @@ def reconcile(a, result):
                 break
     for group, key in (("reviews", "reason"), ("panels", "comment")):
         for item in result[group]:
+            if item.get("action", "").startswith("建议") and len(item["action"]) > 8:
+                item["action"] = item["action"][2:].lstrip(" ：")
             if ABSENCE.search(item.get(key, "")) and not item[key].startswith("仅就所引摘录"):
                 item[key] = "仅就所引摘录而言，" + item[key]
             if group == "reviews" and ABSENCE.search(item.get("title", "")):

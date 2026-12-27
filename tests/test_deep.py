@@ -6,7 +6,7 @@ import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
@@ -87,6 +87,49 @@ class Grounding(unittest.TestCase):
         rows = excerpts(doc)
         self.assertTrue(rows[0].export()["ocr"])
         self.assertIn("clinic", rows[0].text)
+
+    def test_cut_off_visual_gets_one_short_second_read(self):
+        engine = Mock()
+        reviewer = Reviewer(Audit(Paper("example", "id", {1: "A figure."})), engine, lambda *_: None)
+        page = dict(label="Figure 8: Daily sunlight", observation="A" * 132)
+        engine.ask.return_value = {"observation": "两条曲线在峰值附近交叉。"}
+        reviewer.reread(page, "input.png")
+        self.assertEqual(page["observation"], engine.ask.return_value["observation"])
+        reviewer.reread(page, "input.png")
+        engine.ask.assert_called_once()
+        self.assertEqual(engine.ask.call_args.kwargs["image"], "input.png")
+        page["observation"] = "A" * 132
+        engine.ask.return_value = {"observation": "图中标明最高值是 999。"}
+        reviewer.reread(page, "input.png")
+        self.assertTrue(page["observation"].endswith("…"))
+        self.assertNotIn("999", page["observation"])
+
+    def test_repeated_tail_is_not_confused_with_a_skipped_page(self):
+        rows = [Excerpt("P1.8", 1, "q q q q q q q q q q q q")]
+        r = Reviewer(Audit(Paper("x", "abc", {1: "Text."})), Mock(), lambda *_: None)
+        r.inspect(rows)
+        self.assertTrue(r.result["warnings"])
+        r.result["warnings"].clear()
+        r.coverage["text_pages"] = [1]
+        r.inspect(rows)
+        self.assertFalse(r.result["warnings"])
+        self.assertEqual(r.coverage["repeated_text_pages"], [1])
+        r.inspect([Excerpt("P1.9", 1, "0 0 0 0 0 0 0 0 0 0")])
+        self.assertTrue(r.result["warnings"])
+
+    def test_quantity_repair_cannot_add_a_new_value(self):
+        engine = Mock()
+        r = Reviewer(Audit(Paper("x", "abc", {1: "Text."})), engine, lambda *_: None)
+        fields = {"comment": "建议将处理量提高至约 件。"}
+        refs = [{"text": "The target is around 750 kits per working day."}]
+        engine.ask.return_value = {"comment": "目标为每日 950 件。"}
+        with self.assertRaises(ValueError):
+            r.fill_comment(fields, refs)
+        engine.ask.return_value = {"comment": "目标为每个工作日约 750 件。"}
+        r.fill_comment(fields, refs)
+        self.assertIn("750", fields["comment"])
+        r.fill_comment(fields, refs)
+        self.assertEqual(engine.ask.call_count, 2)
 
     def test_qualitative_selection(self):
         class Stub:

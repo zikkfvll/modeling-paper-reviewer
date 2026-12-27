@@ -16,7 +16,7 @@ from deep import blank
 from evaluate import evaluate_text
 from evidence import ASK, CONFLICT, LIMIT, OK, Audit, Paper, overview
 from methods import independence
-from reconcile import reconcile
+from reconcile import native_caption, polish_visual, reconcile
 from sensitivity import cell, inputs, inspect_grid
 from tables import plan_tables
 
@@ -33,6 +33,36 @@ def audit(text, q=""):
     overview(a)
     bounds(a)
     return a
+
+
+class Captions(unittest.TestCase):
+    def test_truncated_label_uses_only_matching_page_text(self):
+        text = "  Figure 30: Seasonal reservoir inflow and uncertainty.\nOther text"
+        self.assertEqual(
+            native_caption("Figure 30: Seasonal reservoir inf", text),
+            "Figure 30: Seasonal reservoir inflow and uncertainty.",
+        )
+        for label in (
+            "Figure 3: Seasonal reservoir inf",
+            "Table 30: Seasonal reservoir inf",
+            "Figure 30: Other lake",
+        ):
+            self.assertEqual(native_caption(label, text), label)
+
+    def test_split_columns_and_ambiguous_labels(self):
+        raw = "Figure 2: Wind       Figure 3: Rainfall fre-\n                     quency over time"
+        label = "Figure 3: Rainfall frequency"
+        self.assertEqual(native_caption(label, raw), "Figure 3: Rainfall frequency over time")
+        self.assertEqual(native_caption(label, raw + "\n" + raw), label)
+
+    def test_missing_sentence_is_not_completed_by_guessing(self):
+        item = dict(
+            label="图 6：产品收益曲线", observation="图里写了一个比例，但单位是…", unconfirmed=["30"]
+        )
+        polish_visual(item, "")
+        self.assertTrue(item["incomplete"])
+        self.assertFalse(item["unconfirmed"])
+        self.assertNotIn("比例", item["observation"])
 
 
 class TableChecks(unittest.TestCase):

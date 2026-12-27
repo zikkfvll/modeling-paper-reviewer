@@ -81,6 +81,28 @@ QUALIFIED = re.compile(
 )
 
 
+def supporting_sentence(text, match):
+    """Keep nearby premises intact and avoid chopping English words at fixed offsets."""
+    stop = re.compile(r"[。！？]|[.!?](?:\s+|$)")
+    left = max(0, match.start() - 145)
+    prior = list(stop.finditer(text, left, match.start()))
+    if prior:
+        left = prior[-1].end()
+    elif left and text[left - 1].isascii() and text[left - 1].isalnum():
+        space = text.find(" ", left, match.start())
+        if space != -1:
+            left = space + 1
+    after = stop.search(text, match.end())
+    right = after.end() if after else len(text)
+    snippet = text[left:right].strip()
+    if len(snippet) > 200:
+        snippet = snippet[:195].rstrip()
+        if " " in snippet[-22:]:
+            snippet = snippet.rsplit(" ", 1)[0]
+        snippet += "…"
+    return snippet
+
+
 def optimality(a):
     for p, raw in a.doc.pages.items():
         if p >= min(a.facts.get("ai", {}).get("pages", []), default=len(a.doc.pages) + 1):
@@ -100,7 +122,7 @@ def optimality(a):
                 "在 x = 1 附近第一支更大，F(1) = 1 是严格局部极大值。"
                 "但 F(4) = 2，比它高 1。这个确定性反例只反驳一般推论，不能证明原方案次优。",
                 "若求最大值，可证明可行域凸且目标凹，或给出全局上界与当前解的差距。否则将表述限定为已找到的可行解。",
-                fragment[max(0, fragment.find(m[0]) - 100) :],
+                supporting_sentence(s, m),
             )
 
 
@@ -142,5 +164,5 @@ def independence(a):
                 "但 P(X=1, Y=1) = 1/2，与边缘概率之积 1/4 不等。"
                 "若作者只讨论模型输出对输入的敏感方向，图示可以支持该解释。",
                 "区分响应的可分性与输入的统计独立性。说明联合抽样方式，再加入相关扰动比较方案排名。",
-                context,
+                supporting_sentence(text, m),
             )

@@ -119,6 +119,8 @@ def markdown(d):
             f"个候选图表或扫描页，实际读图 {len(cov['visual_pages'])} 页，视觉模型每页最多选一处。",
             "",
         ]
+        if cov.get("repeated_text_pages"):
+            out += [f"{pages(cov['repeated_text_pages'])}另有仅含重复字符的片段，已跳过这些片段。", ""]
         if cov.get("unexpanded"):
             out += [f"另有 {cov['unexpanded']} 组候选摘录未展开反例检验。", ""]
     for key in ("page_budget", "ai", "ocr", "references", "citations_matched"):
