@@ -124,12 +124,51 @@ class Grounding(unittest.TestCase):
         refs = [{"text": "The target is around 750 kits per working day."}]
         engine.ask.return_value = {"comment": "目标为每日 950 件。"}
         with self.assertRaises(ValueError):
-            r.fill_comment(fields, refs)
+            r.repair_quantities(fields, refs)
         engine.ask.return_value = {"comment": "目标为每个工作日约 750 件。"}
-        r.fill_comment(fields, refs)
+        r.repair_quantities(fields, refs)
         self.assertIn("750", fields["comment"])
-        r.fill_comment(fields, refs)
+        r.repair_quantities(fields, refs)
         self.assertEqual(engine.ask.call_count, 2)
+
+    def test_missing_threshold_in_a_suggestion_is_rephrased_from_the_sources(self):
+        engine = Mock()
+        r = Reviewer(Audit(Paper("x", "abc", {1: "Text."})), engine, lambda *_: None)
+        refs = [{"text": "The slower ferry costs 15% less on calm days."}]
+        engine.ask.side_effect = [
+            dict(
+                kind="具体主张",
+                title="延误压力测试",
+                reason="停航影响成本。",
+                action="检验延误超过 百分比时的价差。",
+            ),
+            dict(action="逐步延长停航时间，比较两条航线的总费用。"),
+        ]
+        result = r.focused(refs, "敏感性")
+        self.assertEqual(result["action"], "逐步延长停航时间，比较两条航线的总费用。")
+        self.assertIn(refs[0]["text"], engine.ask.call_args.args[1])
+        self.assertNotIn("超过 百分比", engine.ask.call_args.args[1])
+        self.assertEqual(engine.ask.call_count, 2)
+
+    def test_missing_threshold_cannot_borrow_a_number_or_survive_a_failed_rewrite(self):
+        engine = Mock()
+        r = Reviewer(Audit(Paper("x", "abc", {1: "Text."})), engine, lambda *_: None)
+        refs = [{"text": "The batch contains 15 containers."}]
+        fields = {"question": "占比低于 个百分点后会怎样？"}
+        for bad in (
+            "占比低于 15% 后会怎样？",
+            "占比低于 百分比后会怎样？",
+            "若占比低于百分之十会怎样？",
+            "test_method",
+        ):
+            engine.ask.return_value = {"question": bad}
+            with self.assertRaises(ValueError):
+                r.repair_quantities(fields, refs)
+        with self.assertRaises(ValueError):
+            r.repair_quantities(fields, [])
+        r.repair_quantities({"action": "检验变化率超过 百分比上限时的响应。"}, refs)
+        r.repair_quantities({"reason": "总费用高于 个体费用。"}, refs)
+        self.assertEqual(engine.ask.call_count, 4)
 
     def test_qualitative_selection(self):
         class Stub:

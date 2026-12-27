@@ -102,6 +102,8 @@ python3 -B src/example.py "local/sample"
 python3 -B -m unittest discover -s tests
 python3 -B tests/evaluate.py
 python3 -B tests/evaluate.py --challenge
+# 复测 148 份合成 PDF，需要 ReportLab、中文字体和 Poppler
+.venv/bin/python -B tests/evaluate.py --pdf
 .venv/bin/python -B tests/evaluate.py --semantic
 ```
 

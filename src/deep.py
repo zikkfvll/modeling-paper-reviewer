@@ -17,8 +17,12 @@ TOPICS = ["可行性", "假设边界", "基准对照", "数据与验证", "敏�
 NO_REF = "无"
 REPEATED_CHAR = re.compile(r"([^\s\d])(?:\s+\1){6,}")
 QUANTITY_GAP = re.compile(
-    r"(?:大约|约为|约|将近|达到|至少|多达|降至|升至)\s+"
-    r"(?:个|名|位|件|套|辆|公斤|千克|吨|公里|人次|万人|日游客|游客|小时|分钟|万元|美元|[%％])"
+    r"(?:大约|约为|约|将近|达到|至少|多达|降至|升至|超过|低于|高于|增加了|减少了)\s+"
+    r"(?:个(?!体|人)|名(?!义)|位(?!置)|件|套|辆|公斤|千克|吨|公里|人次|万人|日游客|游客|小时|分钟|万元|美元|"
+    r"个百分点|百分比(?=时|后|[，。？！]|$)|[%％])"
+)
+NUMERIC_TARGET = re.compile(
+    r"[％%]|[百千万]分之|[零〇一二两三四五六七八九十百千万亿半]+(?:个百分点|成|倍|小时|天|万元|美元|吨|公里)"
 )
 CITATION = (
     "先从摘录中选证据编号，首选直接陈述事实或结论的句子，不能选页眉、页脚、目录或只有标题的行。"
@@ -357,6 +361,7 @@ class Reviewer:
                     raise ValueError()
                 refs = get_refs(raw, pool, allow_empty=status == "暂未定位")
                 fields = checked(["label", "answer", "action"], raw, refs, q)
+                self.repair_quantities(fields, refs)
                 if refs and status == "暂未定位":
                     status = "需补证"
                 if not refs:
@@ -395,7 +400,7 @@ class Reviewer:
             return None
         keys = ["comment", "question", "action"] if panel else ["title", "reason", "action"]
         try:
-            return checked(keys, raw, refs)
+            fields = checked(keys, raw, refs)
         except ValueError:
             # Retry with just the quoted passages; never quietly fall back to stock opinions.
             raw = self.engine.ask(
@@ -406,7 +411,9 @@ class Reviewer:
             )
             if not panel and raw.get("kind") != "具体主张":
                 return None
-            return checked(keys, raw, refs)
+            fields = checked(keys, raw, refs)
+        self.repair_quantities(fields, refs)
+        return fields
 
     def supported(self, refs, claim):
         # Fresh context, no access to the previous generation or hidden document state.
@@ -445,21 +452,45 @@ class Reviewer:
             except (ValueError, KeyError, TypeError, AttributeError):
                 self.reject()
 
-    def fill_comment(self, fields, refs):
-        """Repair a missing quantity only by returning to the selected original text."""
-        if not QUANTITY_GAP.search(fields["comment"]):
-            return
-        raw = self.engine.ask(
-            "请只用一句中文准确转述所引原文中的决策建议或模型做法。保留原文给出的具体数量、"
-            "时间口径和单位，不写没有出处的数，不推算。不确定的数量就整段省略，不要留空。",
-            "\n".join(r["text"] for r in refs),
-            obj(comment=string(110)),
-            budget=280,
-        )
-        checked_comment = checked(["comment"], raw, refs)["comment"]
-        if QUANTITY_GAP.search(checked_comment):
-            raise ValueError("数量转述未完成。")
-        fields["comment"] = checked_comment
+    def repair_quantities(self, fields, refs):
+        """Re-read facts from the source. Never invent a threshold for a proposed test."""
+        for key, text in fields.items():
+            if not QUANTITY_GAP.search(text):
+                continue
+            if not refs:
+                raise ValueError("数量缺少原文。")
+            material = "\n".join(r["text"] for r in refs)
+            if key == "comment":
+                prompt = (
+                    "请只用一句中文准确转述所引原文中的决策建议或模型做法。保留原文给出的具体数量、"
+                    "时间口径和单位，不写没有出处的数，不推算。不确定的数量就整段省略，不要留空。"
+                )
+                schema = obj(comment=string(110))
+            else:
+                prompt = (
+                    "对照所引原文，将待改写的文字写成一句完整的中文，保留原意和句子用途。"
+                    "不要填入任何具体数值或假设阈值。若是检验建议，说明改变哪个变量、比较什么结果。"
+                    "不要输出百分比。"
+                )
+                # Remove the malformed fragment so it cannot be echoed. Only
+                # hypothetical tests may turn a missing limit into a variation.
+                test = key in ("action", "question")
+                draft = QUANTITY_GAP.sub("发生变化" if test else "（数量待核）", text)
+                role = {"action": "建议", "question": "问题"}.get(key, "评议")
+                material = f"原句：{material}\n待改写的{role}：{draft}"
+                schema = obj(**{key: {"type": "string", "pattern": "^[一-龥，、。？！“”]{8,85}$"}})
+            raw = self.engine.ask(prompt, material, schema, budget=280)
+            revised = checked([key], raw, refs)[key]
+            if QUANTITY_GAP.search(revised) or (
+                key != "comment"
+                and (
+                    not re.fullmatch(schema["properties"][key]["pattern"], revised)
+                    or NUMERIC_TARGET.search(revised)
+                    or "数量待核" in revised
+                )
+            ):
+                raise ValueError("数量转述未完成。")
+            fields[key] = revised
 
     def panel(self):
         rows = make_panels(self.rows, self.result["reviews"], self.search)
@@ -473,7 +504,6 @@ class Reviewer:
             try:
                 refs = get_refs(raw[dim], rows)
                 fields = self.focused(refs, dim, panel=True)
-                self.fill_comment(fields, refs)
                 if not self.supported(refs, fields["comment"]):
                     retry = self.engine.ask(
                         FOCUSED + f"从{dim}角度提问。comment 只复述原句中已知事实，不讨论缺失。"
@@ -483,7 +513,7 @@ class Reviewer:
                         budget=420,
                     )
                     fields = checked(["comment", "question", "action"], retry, refs)
-                    self.fill_comment(fields, refs)
+                    self.repair_quantities(fields, refs)
                     if not self.supported(refs, fields["comment"]):
                         self.reject()
                         continue
